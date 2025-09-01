@@ -1,0 +1,212 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+/* Dark theme styles */
+[data-theme="dark"] body {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .header {
+  background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%);
+}
+
+[data-theme="dark"] .add-todo-form .input-group,
+[data-theme="dark"] .stats,
+[data-theme="dark"] .filter-container,
+[data-theme="dark"] .todo-item,
+[data-theme="dark"] .empty-state {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(71, 85, 105, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .todo-input,
+[data-theme="dark"] .stat-number,
+[data-theme="dark"] .stat-label,
+[data-theme="dark"] .todo-text,
+[data-theme="dark"] .empty-content h3 {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .todo-input::placeholder,
+[data-theme="dark"] .empty-content p {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .stat-item {
+  background: rgba(51, 65, 85, 0.5);
+}
+
+[data-theme="dark"] .filter-btn {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .filter-btn:hover {
+  background: rgba(51, 65, 85, 0.5);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .todo-date {
+  background: rgba(51, 65, 85, 0.5);
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .todo-actions {
+  border-top-color: rgba(71, 85, 105, 0.3);
+}
+
+[data-theme="dark"] .priority-controls {
+  background: rgba(51, 65, 85, 0.5);
+}
+
+[data-theme="dark"] .priority-btn:hover,
+[data-theme="dark"] .priority-btn.active {
+  background: rgba(71, 85, 105, 0.8);
+}
+
+[data-theme="dark"] .edit-input {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: #4338ca;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .cancel-btn {
+  background: rgba(51, 65, 85, 0.5);
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .cancel-btn:hover {
+  background: rgba(71, 85, 105, 0.8);
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  flex: 1;
+}
+
+/* Scrollbar стилизация */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Анимации для входа */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Responsive дизайн */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 0.5rem 1rem;
+  }
+}
+
+/* Улучшенная типография */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* Фокус состояния для доступности */
+button:focus,
+input:focus,
+textarea:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Плавные переходы для всех интерактивных элементов */
+button,
+input,
+textarea,
+select {
+  transition: all 0.2s ease;
+}
+
+/* Состояния загрузки */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
