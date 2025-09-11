@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Download, Upload } from 'lucide-react';
 import { Todo } from '../types/todo';
+import { todoAPI } from '../services/api';
 import './DataManager.css';
 
 interface DataManagerProps {
@@ -10,19 +11,25 @@ interface DataManagerProps {
 }
 
 export const DataManager: React.FC<DataManagerProps> = ({ todos, onImport }) => {
-    const exportTodos = () => {
-        const dataStr = JSON.stringify(todos, null, 2);
-        const dataBlob = new Blob([dataStr], { type: 'application/json' });
-        const url = URL.createObjectURL(dataBlob);
+    const exportTodos = async () => {
+        try {
+            // Получаем актуальные данные с бэкенда, чтобы экспорт всегда соответствовал формату импорта
+            const serverTodos = await todoAPI.exportTodos();
+            const dataStr = JSON.stringify(serverTodos, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
 
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `todos-${new Date().toISOString().split('T')[0]}.json`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `todos-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
 
-        URL.revokeObjectURL(url);
+            URL.revokeObjectURL(url);
+        } catch (e) {
+            alert('Ошибка экспорта');
+        }
     };
 
     const handleImport = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -34,7 +41,12 @@ export const DataManager: React.FC<DataManagerProps> = ({ todos, onImport }) => 
             try {
                 const importedTodos = JSON.parse(e.target?.result as string);
                 if (Array.isArray(importedTodos)) {
-                    onImport(importedTodos);
+                    // Отправляем напрямую на сервер для создания
+                    todoAPI.importTodos(importedTodos).then(created => {
+                        onImport(created);
+                    }).catch(() => {
+                        alert('Ошибка импорта на сервер');
+                    });
                 } else {
                     alert('Неверный формат файла');
                 }

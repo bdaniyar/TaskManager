@@ -6,87 +6,106 @@ import { Stats } from './components/Stats';
 import { Header } from './components/Header';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { Todo, TodoFilter } from './types/todo';
+import { todoAPI } from './services/api';
 import './App.css';
 
 function App() {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [filter, setFilter] = useState<TodoFilter>('all');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  // Загрузка todos из localStorage при загрузке приложения
-  useEffect(() => {
-    const savedTodos = localStorage.getItem('todos');
-    if (savedTodos) {
-      setTodos(JSON.parse(savedTodos));
+  // Fetch todos from backend
+  const fetchTodos = async (currentFilter: TodoFilter = filter) => {
+    try {
+      setLoading(true);
+      const data = await todoAPI.getTodos(currentFilter);
+      setTodos(data);
+      setError(null);
+    } catch (e) {
+      console.error('Ошибка загрузки задач:', e);
+      setError('Не удалось загрузить задачи');
+    } finally {
+      setLoading(false);
     }
+  };
+
+  useEffect(() => {
+    fetchTodos();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Сохранение todos в localStorage при изменении
   useEffect(() => {
-    localStorage.setItem('todos', JSON.stringify(todos));
-  }, [todos]);
+    fetchTodos(filter);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filter]);
 
-  const addTodo = (text: string) => {
-    const newTodo: Todo = {
-      id: Date.now().toString(),
-      text,
-      completed: false,
-      createdAt: new Date().toISOString(),
-      priority: 'medium'
-    };
-    setTodos([...todos, newTodo]);
-  };
-
-  const toggleTodo = (id: string) => {
-    setTodos(todos.map(todo =>
-      todo.id === id ? { ...todo, completed: !todo.completed } : todo
-    ));
-  };
-
-  const deleteTodo = (id: string) => {
-    setTodos(todos.filter(todo => todo.id !== id));
-  };
-
-  const editTodo = (id: string, newText: string) => {
-    setTodos(todos.map(todo =>
-      todo.id === id ? { ...todo, text: newText } : todo
-    ));
-  };
-
-  const updateTodoPriority = (id: string, priority: 'low' | 'medium' | 'high') => {
-    setTodos(todos.map(todo =>
-      todo.id === id ? { ...todo, priority } : todo
-    ));
-  };
-
-  const clearCompleted = () => {
-    setTodos(todos.filter(todo => !todo.completed));
-  };
-
-  const importTodos = (importedTodos: Todo[]) => {
-    // Валидация импортированных данных
-    const validTodos = importedTodos.filter(todo =>
-      todo.id &&
-      todo.text &&
-      typeof todo.completed === 'boolean' &&
-      todo.createdAt &&
-      ['low', 'medium', 'high'].includes(todo.priority)
-    );
-
-    if (validTodos.length !== importedTodos.length) {
-      alert(`Импортировано ${validTodos.length} из ${importedTodos.length} задач. Некоторые задачи имели неверный формат.`);
+  const addTodo = async (text: string) => {
+    try {
+      const newTodo = await todoAPI.createTodo(text, 'medium');
+      setTodos((prev) => [...prev, newTodo]);
+    } catch (e) {
+      console.error('Ошибка создания задачи:', e);
+      alert('Ошибка при создании задачи');
     }
+  };
 
-    // Объединяем с существующими задачами, избегая дубликатов
-    const existingIds = new Set(todos.map(todo => todo.id));
-    const newTodos = validTodos.filter(todo => !existingIds.has(todo.id));
-
-    setTodos([...todos, ...newTodos]);
-
-    if (newTodos.length > 0) {
-      alert(`Успешно импортировано ${newTodos.length} новых задач!`);
-    } else {
-      alert('Все задачи из файла уже существуют.');
+  const toggleTodo = async (id: number) => {
+    try {
+      const updated = await todoAPI.toggleTodo(String(id));
+      setTodos(prev => prev.map(t => t.id === id ? updated : t));
+    } catch (e) {
+      console.error('Ошибка переключения задачи:', e);
     }
+  };
+
+  const deleteTodo = async (id: number) => {
+    const prev = todos;
+    setTodos(prev.filter(t => t.id !== id));
+    try {
+      await todoAPI.deleteTodo(String(id));
+    } catch (e) {
+      console.error('Ошибка удаления задачи:', e);
+      setTodos(prev); // rollback
+    }
+  };
+
+  const editTodo = async (id: number, newText: string) => {
+    try {
+      const updated = await todoAPI.updateTodo(String(id), { text: newText });
+      setTodos(prev => prev.map(t => t.id === id ? updated : t));
+    } catch (e) {
+      console.error('Ошибка обновления задачи:', e);
+    }
+  };
+
+  const updateTodoPriority = async (id: number, priority: 'low' | 'medium' | 'high') => {
+    try {
+      const updated = await todoAPI.updatePriority(String(id), priority);
+      setTodos(prev => prev.map(t => t.id === id ? updated : t));
+    } catch (e) {
+      console.error('Ошибка обновления приоритета:', e);
+    }
+  };
+
+  const clearCompleted = async () => {
+    const prev = todos;
+    const remaining = prev.filter(t => !t.completed);
+    setTodos(remaining);
+    try {
+      await todoAPI.clearCompleted();
+    } catch (e) {
+      console.error('Ошибка очистки завершённых задач:', e);
+      setTodos(prev); // rollback
+    }
+  };
+
+  const handleImportTodos = (imported: Todo[]) => {
+    setTodos(prev => {
+      const existingIds = new Set(prev.map(t => t.id));
+      const fresh = imported.filter(t => !existingIds.has(t.id));
+      return [...prev, ...fresh];
+    });
   };
 
   const filteredTodos = todos.filter(todo => {
@@ -101,17 +120,19 @@ function App() {
         <Header />
         <div className="container">
           <AddTodoForm onAdd={addTodo} />
-          <Stats todos={todos} onClearCompleted={clearCompleted} onImportTodos={importTodos} />
+          {loading && <div style={{ marginTop: 8 }}>Загрузка...</div>}
+          {error && <div style={{ color: 'red' }}>{error}</div>}
+          <Stats todos={todos} onClearCompleted={clearCompleted} onImportTodos={handleImportTodos} />
           <FilterButtons
             currentFilter={filter}
             onFilterChange={setFilter}
           />
           <TodoList
             todos={filteredTodos}
-            onToggle={toggleTodo}
-            onDelete={deleteTodo}
-            onEdit={editTodo}
-            onUpdatePriority={updateTodoPriority}
+            onToggle={(id: number) => toggleTodo(id)}
+            onDelete={(id: number) => deleteTodo(id)}
+            onEdit={(id: number, newText: string) => editTodo(id, newText)}
+            onUpdatePriority={(id: number, p) => updateTodoPriority(id, p)}
           />
         </div>
       </div>

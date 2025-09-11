@@ -1,8 +1,8 @@
 export interface Todo {
-    id: string;
+    id: number; // backend returns integer
     text: string;
     completed: boolean;
-    createdAt: string;
+    createdAt?: string; // optional if backend has not provided yet
     priority: 'low' | 'medium' | 'high';
 }
 

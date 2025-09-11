@@ -16,10 +16,10 @@ import './TodoItem.css';
 
 interface TodoItemProps {
     todo: Todo;
-    onToggle: (id: string) => void;
-    onDelete: (id: string) => void;
-    onEdit: (id: string, newText: string) => void;
-    onUpdatePriority: (id: string, priority: 'low' | 'medium' | 'high') => void;
+    onToggle: (id: number) => void;
+    onDelete: (id: number) => void;
+    onEdit: (id: number, newText: string) => void;
+    onUpdatePriority: (id: number, priority: 'low' | 'medium' | 'high') => void;
 }
 
 export const TodoItem: React.FC<TodoItemProps> = ({
@@ -149,7 +149,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({
                             <div className="todo-info">
                                 <span className="todo-text">{todo.text}</span>
                                 <div className="todo-meta">
-                                    <span className="todo-date">{formatDate(todo.createdAt)}</span>
+                                    {todo.createdAt && <span className="todo-date">{formatDate(todo.createdAt)}</span>}
                                     <div
                                         className="priority-badge"
                                         style={{ backgroundColor: getPriorityColor(todo.priority) }}

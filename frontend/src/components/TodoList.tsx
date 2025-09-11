@@ -6,10 +6,10 @@ import './TodoList.css';
 
 interface TodoListProps {
     todos: Todo[];
-    onToggle: (id: string) => void;
-    onDelete: (id: string) => void;
-    onEdit: (id: string, newText: string) => void;
-    onUpdatePriority: (id: string, priority: 'low' | 'medium' | 'high') => void;
+    onToggle: (id: number) => void;
+    onDelete: (id: number) => void;
+    onEdit: (id: number, newText: string) => void;
+    onUpdatePriority: (id: number, priority: 'low' | 'medium' | 'high') => void;
 }
 
 export const TodoList: React.FC<TodoListProps> = ({
@@ -60,10 +60,10 @@ export const TodoList: React.FC<TodoListProps> = ({
                     <TodoItem
                         key={todo.id}
                         todo={todo}
-                        onToggle={onToggle}
-                        onDelete={onDelete}
-                        onEdit={onEdit}
-                        onUpdatePriority={onUpdatePriority}
+                        onToggle={(id: number) => onToggle(id)}
+                        onDelete={(id: number) => onDelete(id)}
+                        onEdit={(id: number, newText: string) => onEdit(id, newText)}
+                        onUpdatePriority={(id: number, p) => onUpdatePriority(id, p)}
                     />
                 ))}
             </AnimatePresence>
