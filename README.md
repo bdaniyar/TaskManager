@@ -1,242 +1,307 @@
-# 🚀 Task Manager - Полнофункциональное приложение для управления задачами
+# 🚀 Task Manager - Full-Stack Todo Application
 
-Современный веб-интерфейс для управления задачами, построенный на **React 18** с **TypeScript**. Приложение включает красивый UI, анимации и все необходимые функции для эффективного управления задачами.
+A modern, full-stack task management application built with **React 18 + TypeScript** frontend and **FastAPI + SQLAlchemy** backend. Features beautiful UI, smooth animations, and comprehensive task management capabilities.
 
-## 📸 Скриншоты
+## 📸 Screenshots
 
-Приложение доступно по адресу: `http://localhost:3000`
+- **Frontend**: `http://localhost:3000`
+- **Backend API**: `http://localhost:8000`
+- **API Documentation**: `http://localhost:8000/docs`
 
-## ✨ Основные возможности
+## ✨ Key Features
 
-### 🎯 Управление задачами
-- ✅ **Создание задач** - интуитивная форма с валидацией
-- 🔄 **Отметка выполнения** - одним кликом
-- ✏️ **Редактирование** - встроенный редактор с сохранением по Enter/Escape
-- 🗑️ **Удаление задач** - с плавной анимацией
+### 🎯 Task Management
+- ✅ **Create Tasks** - Intuitive form with validation
+- 🔄 **Toggle Completion** - One-click completion toggle
+- ✏️ **Inline Editing** - Built-in editor with Enter/Escape shortcuts
+- 🗑️ **Delete Tasks** - Smooth animated removal
+- 🧹 **Clear Completed** - Bulk delete completed tasks
 
-### 🎨 Приоритеты задач
-- 🔴 **Высокий приоритет** - красный цвет
-- 🟡 **Средний приоритет** - оранжевый цвет  
-- 🟢 **Низкий приоритет** - зеленый цвет
+### 🎨 Priority System
+- 🔴 **High Priority** - Red indicator
+- 🟡 **Medium Priority** - Orange indicator  
+- 🟢 **Low Priority** - Green indicator
+- 🔄 **Quick Priority Change** - One-click priority updates
 
-### 🔍 Фильтрация и сортировка
-- 📋 **Все задачи** - полный список
-- ⏳ **Активные** - незавершенные задачи
-- ✅ **Завершенные** - выполненные задачи
-- 🔄 **Автосортировка** - по статусу и приоритету
+### 🔍 Filtering & Sorting
+- 📋 **All Tasks** - Complete task list
+- ⏳ **Active** - Incomplete tasks only
+- ✅ **Completed** - Finished tasks only
+- 🔄 **Auto-sorting** - By status and priority
 
-### 📊 Статистика и аналитика
-- 📈 **Прогресс-бар** - визуальный индикатор выполнения
-- 🔢 **Счетчики** - общее количество, активные, завершенные
-- 🧹 **Очистка завершенных** - массовое удаление
+### 📊 Statistics & Analytics
+- 📈 **Progress Bar** - Visual completion indicator
+- 🔢 **Counters** - Total, active, completed counts
+- 📊 **Real-time Updates** - Live statistics
 
-### 💾 Сохранение данных
-- 🏠 **LocalStorage** - автоматическое сохранение в браузере
-- 🔄 **Восстановление** - данные сохраняются между сессиями
+### 💾 Data Management
+- 🔄 **Auto-sync** - Real-time frontend-backend synchronization
+- 📤 **Export/Import** - JSON data export/import functionality
+- 💾 **Persistent Storage** - PostgreSQL database backend
+- 🔄 **Data Recovery** - Reliable data persistence
 
-## 🛠️ Технический стек
+## 🛠️ Technology Stack
 
 ### Frontend
-- **React 18** - современная библиотека UI
-- **TypeScript** - типизированный JavaScript
-- **Framer Motion** - плавные анимации и переходы
-- **Lucide React** - красивые SVG иконки
-- **CSS3** - современные стили с градиентами
+- **React 18** - Modern UI library with hooks
+- **TypeScript** - Type-safe JavaScript
+- **Framer Motion** - Smooth animations and transitions
+- **Lucide React** - Beautiful SVG icons
+- **Axios** - HTTP client for API communication
+- **CSS3** - Modern styling with gradients and animations
 
-### Архитектура
-- **Компонентная архитектура** - переиспользуемые компоненты
-- **Хуки React** - useState, useEffect для управления состоянием
-- **TypeScript интерфейсы** - строгая типизация
-- **CSS модули** - изолированные стили
+### Backend
+- **FastAPI** - High-performance Python web framework
+- **SQLAlchemy** - Python SQL toolkit and ORM
+- **Alembic** - Database migration tool
+- **PostgreSQL** - Robust relational database
+- **Pydantic** - Data validation using Python type annotations
+- **Async/Await** - Asynchronous request handling
 
-## 📁 Структура проекта
+### Architecture
+- **Component-based Frontend** - Reusable React components
+- **RESTful API** - Clean HTTP API design
+- **Database Migrations** - Version-controlled schema changes
+- **Type Safety** - End-to-end TypeScript + Pydantic validation
+- **CORS Enabled** - Cross-origin resource sharing
 
-```
-frontend/
-├── public/              # Статические файлы
-├── src/
-│   ├── components/      # React компоненты
-│   │   ├── Header.tsx           # Заголовок приложения
-│   │   ├── AddTodoForm.tsx      # Форма добавления задач
-│   │   ├── TodoList.tsx         # Список задач
-│   │   ├── TodoItem.tsx         # Отдельная задача
-│   │   ├── FilterButtons.tsx    # Кнопки фильтрации
-│   │   ├── Stats.tsx            # Статистика
-│   │   └── *.css               # Стили компонентов
-│   ├── types/          # TypeScript типы
-│   │   └── todo.ts             # Интерфейсы задач
-│   ├── services/       # API сервисы (готов к подключению)
-│   │   └── api.ts              # HTTP клиент для backend
-│   ├── App.tsx         # Главный компонент
-│   ├── App.css         # Глобальные стили
-│   └── index.tsx       # Точка входа
-├── package.json        # Зависимости и скрипты
-└── README.md          # Документация
-```
+## 🚀 Quick Start
 
-## 🎨 Дизайн-система
+### Prerequisites
+- **Node.js** 16+ and npm
+- **Python** 3.8+ and pip
+- **PostgreSQL** database (local installation)
 
-### Цветовая палитра
-```css
-/* Основной градиент */
-Primary: #667eea → #764ba2
+### Backend Setup
 
-/* Приоритеты */
-High:   #ff4757 (красный)
-Medium: #ffa502 (оранжевый)
-Low:    #2ed573 (зеленый)
-
-/* Фон */
-Background: #f5f7fa → #c3cfe2
-
-/* Акценты */
-Success: #4facfe → #00f2fe
-Warning: #f093fb → #f5576c
-```
-
-### UI Компоненты
-- **Карточки** - скругленные углы, тени, градиенты
-- **Кнопки** - hover-эффекты, анимации нажатия
-- **Формы** - фокус-состояния, валидация
-- **Анимации** - плавные переходы 300ms
-
-## 🚀 Запуск и разработка
-
-### Установка зависимостей
+1. **Navigate to backend directory**
 ```bash
-cd frontend
-npm install
+cd backend
 ```
 
-### Запуск в режиме разработки
+2. **Create virtual environment**
 ```bash
-npm start
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
-Приложение откроется на `http://localhost:3000`
 
-### Сборка для продакшена
+3. **Install dependencies**
 ```bash
-npm run build
+pip install -r requirements.txt
 ```
 
-### Запуск тестов
+4. **Setup PostgreSQL database**
 ```bash
-npm test
+# Create database (PostgreSQL must be installed)
+createdb taskmanager
 ```
 
-## 📱 Адаптивный дизайн
-
-Приложение полностью адаптировано для всех устройств:
-
-- **💻 Desktop** (1200px+) - полный функционал
-- **📱 Tablet** (768px-1199px) - адаптированная сетка  
-- **📱 Mobile** (320px-767px) - вертикальная компоновка
-
-### Мобильные оптимизации
-- Увеличенные области нажатия
-- Упрощенная навигация
-- Вертикальное расположение элементов
-- Оптимизированная типографика
-
-## 🔌 Интеграция с Backend
-
-### Готовая API интеграция
-В файле `src/services/api.ts` подготовлен HTTP клиент:
-
-```typescript
-const api = axios.create({
-  baseURL: 'http://localhost:8000/api'
-});
-
-export const todoAPI = {
-  getTodos: () => api.get('/todos'),
-  createTodo: (text, priority) => api.post('/todos', { text, priority }),
-  updateTodo: (id, data) => api.put(`/todos/${id}`, data),
-  deleteTodo: (id) => api.delete(`/todos/${id}`)
-};
-```
-
-### Подключение к FastAPI
-1. Замените localStorage логику на API вызовы
-2. Добавьте обработку ошибок
-3. Реализуйте состояния загрузки
-4. Настройте переменные окружения
-
-### Пример интеграции
-```typescript
-// Вместо localStorage
-const addTodo = async (text: string) => {
-  try {
-    const newTodo = await todoAPI.createTodo(text);
-    setTodos([...todos, newTodo]);
-  } catch (error) {
-    console.error('Ошибка создания задачи:', error);
-  }
-};
-```
-
-## 🎯 Возможности для расширения
-
-### Ближайшие улучшения
-- 🌙 **Темная тема** - переключатель день/ночь
-- 📤 **Экспорт/Импорт** - сохранение в JSON/CSV
-- 🔔 **Уведомления** - напоминания о задачах
-- 📅 **Календарь** - планирование по датам
-- 🏷️ **Теги** - категоризация задач
-
-### Продвинутые функции
-- 👥 **Совместная работа** - шаринг задач
-- 📊 **Аналитика** - графики продуктивности
-- 🔍 **Поиск** - полнотекстовый поиск
-- ⭐ **Избранное** - закрепление важных задач
-- 🔗 **Подзадачи** - иерархия задач
-
-## 🧪 Тестирование
-
-### Ручное тестирование
-- ✅ Создание задач
-- ✅ Редактирование
-- ✅ Изменение приоритетов  
-- ✅ Фильтрация
-- ✅ Удаление
-- ✅ Статистика
-
-### Автоматическое тестирование
-```bash
-npm test
-```
-
-## 🔧 Настройка переменных
-
-Создайте файл `.env` из `.env.example`:
+5. **Create environment file**
 ```bash
 cp .env.example .env
 ```
 
+Edit `.env` with your settings:
 ```env
-REACT_APP_API_URL=http://localhost:8000/api
+DATABASE_URL=postgresql://username:password@localhost:5432/taskmanager
+SECRET_KEY=your-secret-key-here
+ALGORITHM=HS256
+```
+
+6. **Initialize database**
+```bash
+alembic upgrade head
+```
+
+7. **Run the backend server**
+```bash
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Backend will be available at: `http://localhost:8000`
+API documentation: `http://localhost:8000/docs`
+
+### Frontend Setup
+
+1. **Navigate to frontend directory**
+```bash
+cd frontend
+```
+
+2. **Install dependencies**
+```bash
+npm install
+```
+
+3. **Create environment file**
+```bash
+cp .env.example .env
+```
+
+Edit `.env`:
+```env
+REACT_APP_API_URL=http://localhost:8000
 REACT_APP_APP_NAME=Task Manager
 ```
 
-## 📄 Лицензия
+4. **Start development server**
+```bash
+npm start
+```
 
-MIT License - свободное использование в любых проектах
+Frontend will be available at: `http://localhost:3000`
 
-## 🤝 Вклад в проект
+### Production Build
 
-1. Форкните репозиторий
-2. Создайте ветку для новой функции
-3. Сделайте коммит изменений
-4. Отправьте Pull Request
+**Frontend:**
+```bash
+cd frontend
+npm run build
+```
 
-## 📞 Поддержка
+**Backend:**
+```bash
+cd backend
+pip install gunicorn
+gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker
+```
 
-Если у вас есть вопросы или предложения:
-- Создайте Issue в репозитории
-- Напишите в обсуждениях
+## 🔌 API Endpoints
+
+### Task Management
+```http
+GET    /api/todos/all           # Get all tasks (with filtering)
+POST   /api/todos/create        # Create new task
+PUT    /api/todos/update/{id}   # Update task
+PATCH  /api/todos/{id}/toggle   # Toggle completion
+PATCH  /api/todos/{id}/priority # Update priority
+DELETE /api/todos/{id}          # Delete task
+DELETE /api/todos/completed     # Clear completed tasks
+```
+
+### Data Management
+```http
+GET    /api/todos/export        # Export tasks to JSON
+POST   /api/todos/import        # Import tasks from JSON
+```
+
+### Legacy Support (Backward Compatibility)
+```http
+GET    /todos/all               # Legacy: Get all tasks
+DELETE /todos/completed         # Legacy: Clear completed
+```
+
+## 🎨 Design System
+
+### Color Palette
+```css
+/* Primary Gradient */
+Primary: #667eea → #764ba2
+
+/* Priority Colors */
+High:   #ff4757 (Red)
+Medium: #ffa502 (Orange)
+Low:    #2ed573 (Green)
+
+/* Background */
+Background: #f5f7fa → #c3cfe2
+
+/* Accents */
+Success: #4facfe → #00f2fe
+Warning: #f093fb → #f5576c
+```
+
+### UI Components
+- **Cards** - Rounded corners, shadows, gradients
+- **Buttons** - Hover effects, click animations
+- **Forms** - Focus states, validation feedback
+- **Animations** - 300ms smooth transitions
+
+## 🗄️ Database Schema
+
+### Tasks Table
+```sql
+CREATE TABLE tasks (
+    id SERIAL PRIMARY KEY,
+    text VARCHAR(500) NOT NULL,
+    completed BOOLEAN DEFAULT FALSE NOT NULL,
+    priority VARCHAR(10) DEFAULT 'medium' NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW() NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    completed_at TIMESTAMP WITH TIME ZONE
+);
+```
+
+### Priority Enum
+```python
+class PriorityEnum(enum.Enum):
+    low = "low"
+    medium = "medium"
+    high = "high"
+```
+
+## 🧪 Testing
+
+### Manual Testing Checklist
+- ✅ Create tasks with different priorities
+- ✅ Edit task text inline
+- ✅ Toggle task completion
+- ✅ Change task priorities
+- ✅ Filter by status (all/active/completed)
+- ✅ Delete individual tasks
+- ✅ Clear all completed tasks
+- ✅ Export/Import task data
+- ✅ Verify statistics accuracy
+
+### Frontend Testing
+```bash
+cd frontend
+npm test
+```
+
+### Backend Testing
+```bash
+cd backend
+pytest  # After setting up pytest
+```
+
+## 🔧 Environment Configuration
+
+### Backend Environment Variables
+```env
+# Database
+DATABASE_URL=postgresql://user:password@localhost:5432/dbname
+
+# Security
+SECRET_KEY=your-secret-key-here
+ALGORITHM=HS256
+
+# Optional
+DEBUG=True
+CORS_ORIGINS=["http://localhost:3000"]
+```
+
+
+## 🎯 Future Enhancements
+
+### Planned Features
+- 🌙 **Dark Theme** - Toggle between light/dark modes
+- 🔔 **Notifications** - Task reminders and alerts
+- 📅 **Due Dates** - Calendar integration
+- 🏷️ **Tags** - Task categorization
+- 🔍 **Search** - Full-text search functionality
+
+
+## 🙏 Acknowledgments
+
+- **React Team** - For the amazing React framework
+- **FastAPI Team** - For the high-performance web framework
+- **Framer Motion** - For beautiful animations
+- **Lucide** - For the beautiful icon set
 
 ---
 
-**Создано с ❤️ для эффективного управления задачами**
+**Built for efficient task management and productivity**
 
-*Task Manager - ваш надежный помощник в организации времени и достижении целей!*
+*Task Manager - Your reliable companion for organizing time and achieving goals!*
+
